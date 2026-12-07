@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Loan approval checker{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..800&family=Atkinson+Hyperlegible+Next:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="{{ url_for('form') }}">Loan approval checker</a>
+    <span class="label muted">Logistic regression · trained on 614 applications</span>
+  </header>
+  <main>{% block main %}{% endblock %}</main>
+  <footer class="foot caption muted">
+    Portfolio demo by Rachmad Kusumardana. The model reproduces past approval decisions in a public dataset; it is not credit advice.
+  </footer>
+</body>
+</html>

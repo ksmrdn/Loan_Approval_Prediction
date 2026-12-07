@@ -1,80 +1,57 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Loan Egibility</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
-    <style>
-    body {
-        background-color: rgb(34, 200, 238);
-        font-family: Segoe UI;
-        text-align: center;
-        vertical-align: middle
-    }
-    form {
-        display: inline-block;
-        margin-left: auto;
-        margin-right: auto;
-        text-align: left;
-        vertical-align: middle        
-    }
-    </style>
-</head>
+{% extends "base.html" %}
+{% block title %}Result · Loan approval checker{% endblock %}
+{% block main %}
+<section class="result-head">
+  <p class="eyebrow">Result</p>
+  <h1>{% if approved %}Likely approved{% else %}Likely not approved{% endif %}</h1>
+</section>
 
-<body>
-    <div>
-        <form action="http://127.0.0.1:2070">   
-            <nav style="background-color: rgb(34, 200, 238);text-align: center; height: 50px; padding: 5px;">
-                <a class="navbar-brand" href="/" style="color: white;">Loan Egibility Checker</a> 
-            </nav>
-        </form>
+<div class="result-grid">
+  <section class="card">
+    <p class="label muted">Estimated probability of approval</p>
+    <p class="metric"><span class="{% if approved %}mark{% endif %}">{{ (p*100)|round(0)|int }}%</span></p>
+    <div class="meter" role="img" aria-label="Approval probability {{ (p*100)|round(0)|int }} percent, decision line at 50 percent">
+      <div class="meter-fill {% if not approved %}is-low{% endif %}" style="width: {{ (p*100)|round(1) }}%"></div>
+      <div class="meter-line" style="left: 50%"><span class="label">50%</span></div>
     </div>
-   
-<center>
-<h1 style="background-color:#00D0FF; width: 900px; padding: 10px 0px 10px;; 
-    border: 4px solid blue; text-align:justify; opacity:0.9; font-size: large;">
-    <center>
-        <p style="color: blue; font: size 100px;">LOAN EGIBILITY</p>
-    </center>
-    <div class="container">
-        <div class="row justify-content-md-center">
-            <div class="col col-lg-2">Name</div>
-            <div class="col col-lg-2">{{data['nama']}}</div>
-            <div class="col col-lg-2">Credit History</div>
-            <div class="col col-lg-2">{{data['kredit']}}</div>
-        <div class="w-100"></div>
-            <div class="col col-lg-2">Gender</div>
-            <div class="col col-lg-2">{{data['sex']}}</div>
-            <div class="col col-lg-2">Property Area</div>
-            <div class="col col-lg-2">{{data['lahan']}}</div>
-        <div class="w-100"></div>
-            <div class="col col-lg-2">Job</div>
-            <div class="col col-lg-2">{{data['pekerjaan']}}</div>
-            <div class="col col-lg-2">Total Income</div>
-            <div class="col col-lg-2">US $ {{data['pendapatan']}}</div>  
-        <div class="w-100"></div>
-            <div class="col col-lg-2">Dependents</div>
-            <div class="col col-lg-2">{{data['keluarga']}}</div>
-            <div class="col col-lg-2">Loan Amount</div>
-            <div class="col col-lg-2">US $ {{data['pinjaman']}},000</div>
-        <div class="w-100"></div>
-            <div class="col col-lg-2">Marital Status</div>
-            <div class="col col-lg-2">{{data['nikah']}}</div>
-            <div class="col col-lg-2">Loan Term</div>
-            <div class="col col-lg-2">{{data['jangka']}} Days</div>
-        <div class="w-100"></div>
-            <div class="col col-lg-2">Education</div>
-            <div class="col col-lg-2">{{data['pendidikan']}}</div>
-            <div class="col col-lg-2">Status</div>
-            <div class="col col-lg-2">{{data['prediksi']}}</div> 
-        </div>
-    </div>
+    <p class="caption muted">Decision line at 50%. On a 123-row holdout this model was right {{ (holdout.accuracy*100)|round(1) }}% of the time and caught {{ holdout.tn }} of {{ holdout.tn + holdout.fp }} rejected applications.</p>
 
-    <center>
-        <img src="{{gambar}}" align='middle'/>
-    </center>     
-</h1>
-</center>
-</body>
-</html>
+    {% if segment %}
+    <div class="callout">
+      In the training data, applicants whose credit history was <b>{{ labels.Credit_History|lower }}</b> were approved
+      <b>{{ (segment.rate*100)|round(1) }}%</b> of the time (n = {{ segment.n }}).
+    </div>
+    {% endif %}
+  </section>
+
+  <section class="card">
+    <h2 class="subheading">What moved the estimate</h2>
+    <p class="caption muted">Compared with the average applicant in the training data. Cobalt raises the probability, orange lowers it.</p>
+    <ul class="factors">
+      {% for f in factors %}
+      <li>
+        <span class="factor-name">{{ f.label }}</span>
+        <span class="factor-bar"><span class="{% if f.value >= 0 %}up{% else %}down{% endif %}" style="width: {{ f.width }}%"></span></span>
+        <span class="factor-val label">{{ '%+.2f'|format(f.value) }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="caption muted">Units are log-odds. Correlation in past decisions, not a cause.</p>
+  </section>
+</div>
+
+<section class="card summary">
+  <h2 class="subheading">Your inputs</h2>
+  <dl class="record">
+    <div><dt class="label">Total income</dt><dd>{{ '{:,.0f}'.format(total) }} / month</dd></div>
+    <div><dt class="label">Loan</dt><dd>{{ '{:,.0f}'.format(values.LoanAmount*1000) }} over {{ values.Loan_Amount_Term }} months</dd></div>
+    <div><dt class="label">Credit history</dt><dd>{{ labels.Credit_History }}</dd></div>
+    <div><dt class="label">Property area</dt><dd>{{ labels.Property_Area }}</dd></div>
+    <div><dt class="label">Marital status</dt><dd>{{ labels.Married }}</dd></div>
+    <div><dt class="label">Dependents</dt><dd>{{ labels.Dependents }}</dd></div>
+    <div><dt class="label">Education</dt><dd>{{ labels.Education }}</dd></div>
+  </dl>
+  <a class="button secondary" href="{{ url_for('form') }}">Check another application</a>
+</section>
+<p class="caption muted">Model run {{ run_date }} · {{ rows }} applications · see loan_analysis_v2.ipynb</p>
+{% endblock %}

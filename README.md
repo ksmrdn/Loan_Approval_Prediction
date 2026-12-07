@@ -1,92 +1,79 @@
-# **CLASSIFICATION: LOAN APPROVAL PREDICTION**
+# Loan Approval Prediction
 
-> #### Predict the eligibility of the applicant in terms of loan by using and comparing several classification methods (Logistic Regression, Neighbor KNearest, Gaussian Naive Bayes, Complement Naive Bayes, Random Forest, and Support Vector Machine) and representing product using web-based localhost as an interface.
+Predicting whether a home-loan application is approved, from 614 past applications in a public [Kaggle dataset](http://www.kaggle.com/altruistdelhite04/loan-prediction-problem-dataset), served as a small Flask app.
 
-- **Dataset**: The dataset used in this repository is a dataset from the Kaggle website.<br>
-![dataset](./images/dataset.PNG)
-<br> [Kaggle](http://www.kaggle.com/altruistdelhite04/loan-prediction-problem-dataset)
+**Headline:** credit history decides most of the outcome. Applicants with a credit history were approved 79.6% of the time (n = 475), without one 7.9% (n = 89). Six models were compared, and none beat a one-line rule ("approve unless there is no credit history") on accuracy.
 
-- **Purpose** : Predict the eligibility of the applicant in terms of loan. Loan Prediction system is a system which provides you a interface for loan approval to the applicants application of loan. Applicants provides the system about their personal information and according to their information system gives his status of availability of loan.
+## What changed in v2 (December 2026)
 
-- **Machine Learning Algorithms**: Logistic Regression, KNearest Neighbors, Gaussian Naive Bayes,  Complement Naive Bayes, Random Forest, dan Support Vector Machine.
+The original notebook (`loan_predict.ipynb`) is kept unchanged. `loan_analysis_v2.ipynb` re-does the analysis:
 
-<hr>
-In this repository, those are a Jupyter Notebook and Folder Flask: <br>
-File (app_loan.py): Flask application file with the main server. <br>
-File (loan_predict.ipynb): Notebook files contain data collection work, Exploratory Data Analysis (EDA), and Classification Modeling.
-<hr>
+| v1 | v2 | Why |
+|---|---|---|
+| Accuracy reported alone (85% RF, 88% LR) | Majority-class baseline and a credit-history rule as baselines | On the v1 test split, predicting "approve" for everyone already scores 79.6%, and v1 LR gives the same prediction as the credit-history rule on all 93 rows |
+| `Normalizer` on loan amount, term, income | `StandardScaler` per column | `Normalizer` scales each row, so total income became 0.97 to 1.00 for every applicant |
+| One 85/15 split, 19 rejected rows in test | Stratified 80/20 holdout (38 rejected) + 5-fold CV repeated 10 times | One small split moves accuracy by several points |
+| Missing values filled before the split | Imputation inside a sklearn `Pipeline` | Test rows no longer shape the fill values |
+| Approved class downsampled 348 → 173 | All rows kept; `class_weight` tested | Downsampling discarded half the approved applicants |
+| Missing credit history filled with 1 | Kept as its own category | 50 applicants have no value |
+| `gnb.fit` called twice on one object | Fixed | Both "resampled" and "not resampled" scores came from the same model |
 
-## __Data Explanation__
+## Results (run 2026-12-07, scikit-learn 1.6.1)
 
-- __Features__:
-    1. __Loan_ID__
-        - Unique Number of Applicant Data
-    2. __Gender__
-        - Male/ Female 
-    3. __Married__
-        - Applicant Married (Yes/ No)
-    4. __Dependents__
-        - Number of Dependents (Family or Siblings)
-    5. __Education__ 
-        - Applicant Education (Graduate/Non Graduate)
-    6. __Self_Employed__
-        - Self Employed (Yes/ No)
-    7. __ApplicantIncome__
-        - Applicant Income (US $)
-    8. __CoApplicantIncome__
-        - Co Applicant Income (US $)
-    9. __LoanAmount__ 
-        - Loan Amount (Thousand US $)
-    10. __LoanAmountTerm__
-        - Term of loan in days
-    11. __Credit_History__
-        - Credit history (Ever/ Never)
-    12. __Property_Area__
-        - Urban: Large size & High Density of Population > 100K, Heterogeneity, High Mobility.
-        - Semiurban: Between Urban & Rural 
-        - Rural: Outside Cities or Towns (Villlages or Hamlets), contradicty of Urban
+Repeated CV on the 491 training rows, mean of 50 folds:
 
-- TARGET (Categorical)
-    __Loan_Status__ : __Yes__ or __No__
+| Model | Accuracy | Rejected recall | Rejected precision |
+|---|---:|---:|---:|
+| Majority class | 68.6% | 0.0% | n/a |
+| **Credit-history rule** | **79.8%** | 39.6% | 90.8% |
+| Logistic regression | 79.5% | 39.9% | 88.2% |
+| Random forest | 79.3% | 39.7% | 87.7% |
+| Gradient boosting | 77.7% | 43.3% | 75.4% |
+| Logistic regression, balanced | 72.5% | 51.4% | 57.4% |
 
-<hr>
+On the 123-row holdout, logistic regression and the rule produce the same confusion matrix (85.4% accuracy, 21 of 38 rejections caught). All 17 wrongly approved applicants had a credit history. The model adds a graded probability (Brier score 0.116 vs 0.146 for the rule); inside the group with a credit history its ranking is weak (AUC 0.56).
 
-## **Flask Preview**
-The following is a preview of the App created using Flask to display:
-> * Home/ Form filling by users
-> * Prediction Result 
+Other patterns (correlation only): among applicants with a credit history, Semiurban was approved 87.7% (n = 187) vs Rural 71.5% (n = 137). Total income barely matters: 67.8%, 71.1% and 67.3% across income tertiles.
 
-### **Home**
-Initial display (``http://127.0.0.1:3000``) The home page shows the initial interaction with the user/ applicant, they will be notified that the web requires some requesting information.
-Only the features described in **File (loan_predict.ipynb)** will be used in predictions.
+Full numbers: `analysis/results_v2.json`.
 
-There is a __"Predict"__ button, to go to the __"Result"__ page.<br>
+## The app
 
-- __First Applicant__:<br>
-![home_flask1](./images/form_exp01.png)
-<br>
+![form](./images/app_v2_form.png)
+![result](./images/app_v2_result_approved.png)
 
-- __Second Apllicant__:<br>
-![home_flask2](./images/form_exp02.png)
+The result page shows the approval probability against a 50% decision line, the four inputs that moved the estimate most (relative to the average training applicant), and the historical approval rate for the applicant's credit-history group. Gender is not asked and not used.
 
-### **Predict**
-Final display (``http://127.0.0.1:3000/predict``). The __"predict"__ page shows the section that displays the information that has been filled in, then has a judgment on the prediction of whether the user / applicant's status is __"Approved"__ or __"Non Approved"__.
+```bash
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python app_loan.py        # http://127.0.0.1:3000
+```
 
-It's also displayed the percentage of probabilities for each class, so this information can estimate how much predictions are generated for one class and how likely for other class.
+To retrain: run `loan_analysis_v2.ipynb` top to bottom; it writes `models/loan_model_v2.joblib` and `analysis/results_v2.json`.
 
-The applicant's risk to the loan company will be seen in the pie graph.
+## Files
 
-There is also a __"Loan Egibility Checker"__ button, to return to the __"Home"__ page.<br>
+| Path | What |
+|---|---|
+| `loan_analysis_v2.ipynb` | v2 analysis, model comparison, error analysis |
+| `loan_predict.ipynb` | original v1 notebook (unchanged) |
+| `app_loan.py`, `templates/`, `static/` | Flask app |
+| `models/loan_model_v2.joblib` | trained pipeline |
+| `analysis/results_v2.json` | every number quoted above |
+| `train.csv` | 614 labelled applications |
+| `test.csv` | 367 applications without labels (not used for evaluation) |
+| `rfc_model`, `fit_norm` | v1 model files, kept for reference |
 
-- __First Applicant__:<br>
-![home_flask1](./images/result_exp1.PNG)
-<br>
+## Data notes
 
-- __Second Apllicant__:<br>
-![home_flask2](./images/result_exp2.PNG)
-<br>
+- `Loan_Amount_Term` values (360, 180, 480 ...) read as months; the v1 README said days.
+- Income and loan amount units are as published in the dataset; loan amount is in thousands.
+- The dataset has no application date.
+- Missing values: Credit_History 50, Self_Employed 32, LoanAmount 22, Dependents 15, Loan_Amount_Term 14, Gender 13, Married 3.
 
-> **Note**: For further discussion if you have questions, criticisms, and suggestions, feel free to contact my email: kusumardanar@gmail.com. 
-<br>
+## Limitations
 
-## __THANK YOU__
+- 614 rows; the holdout has 38 rejected applications, so one row moves rejected recall by 2.6 points.
+- The labels are past lender decisions, not repayment outcomes. The model learns what the lender did, not who repays.
+- Married and Dependents are used as features; whether that is acceptable depends on local lending rules.

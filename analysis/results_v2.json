@@ -1,0 +1,609 @@
+{
+ "run_date": "2026-12-07",
+ "sklearn": "1.6.1",
+ "pandas": "2.3.3",
+ "rows": 614,
+ "approved": 422,
+ "rejected": 192,
+ "approval_rate": 0.6873,
+ "duplicate_rows": 0,
+ "missing": {
+  "Gender": 13,
+  "Married": 3,
+  "Dependents": 15,
+  "Self_Employed": 32,
+  "LoanAmount": 22,
+  "Loan_Amount_Term": 14,
+  "Credit_History": 50
+ },
+ "term_values": {
+  "360": 512,
+  "180": 44,
+  "480": 15,
+  "300": 13,
+  "240": 4,
+  "84": 4,
+  "120": 3,
+  "60": 2,
+  "36": 2,
+  "12": 1
+ },
+ "income_tertile_bounds": {
+  "low": {
+   "min": 1442,
+   "max": 4583
+  },
+  "mid": {
+   "min": 4592,
+   "max": 6500
+  },
+  "high": {
+   "min": 6506,
+   "max": 81000
+  }
+ },
+ "segments": {
+  "credit_history": [
+   {
+    "Credit_History_cat": "no",
+    "n": 89,
+    "approved": 7,
+    "rate": 0.0787
+   },
+   {
+    "Credit_History_cat": "unknown",
+    "n": 50,
+    "approved": 37,
+    "rate": 0.74
+   },
+   {
+    "Credit_History_cat": "yes",
+    "n": 475,
+    "approved": 378,
+    "rate": 0.7958
+   }
+  ],
+  "property_area": [
+   {
+    "Property_Area": "Rural",
+    "n": 179,
+    "approved": 110,
+    "rate": 0.6145
+   },
+   {
+    "Property_Area": "Semiurban",
+    "n": 233,
+    "approved": 179,
+    "rate": 0.7682
+   },
+   {
+    "Property_Area": "Urban",
+    "n": 202,
+    "approved": 133,
+    "rate": 0.6584
+   }
+  ],
+  "property_area_with_credit_history": [
+   {
+    "Property_Area": "Rural",
+    "n": 137,
+    "approved": 98,
+    "rate": 0.7153
+   },
+   {
+    "Property_Area": "Semiurban",
+    "n": 187,
+    "approved": 164,
+    "rate": 0.877
+   },
+   {
+    "Property_Area": "Urban",
+    "n": 151,
+    "approved": 116,
+    "rate": 0.7682
+   }
+  ],
+  "income_tertile": [
+   {
+    "Income_tertile": "low",
+    "n": 205,
+    "approved": 139,
+    "rate": 0.678
+   },
+   {
+    "Income_tertile": "mid",
+    "n": 204,
+    "approved": 145,
+    "rate": 0.7108
+   },
+   {
+    "Income_tertile": "high",
+    "n": 205,
+    "approved": 138,
+    "rate": 0.6732
+   }
+  ],
+  "married": [
+   {
+    "Married": "No",
+    "n": 213,
+    "approved": 134,
+    "rate": 0.6291
+   },
+   {
+    "Married": "Yes",
+    "n": 398,
+    "approved": 285,
+    "rate": 0.7161
+   }
+  ],
+  "education": [
+   {
+    "Education": "Graduate",
+    "n": 480,
+    "approved": 340,
+    "rate": 0.7083
+   },
+   {
+    "Education": "Not Graduate",
+    "n": 134,
+    "approved": 82,
+    "rate": 0.6119
+   }
+  ],
+  "dependents": [
+   {
+    "Dependents": "0",
+    "n": 345,
+    "approved": 238,
+    "rate": 0.6899
+   },
+   {
+    "Dependents": "1",
+    "n": 102,
+    "approved": 66,
+    "rate": 0.6471
+   },
+   {
+    "Dependents": "2",
+    "n": 101,
+    "approved": 76,
+    "rate": 0.7525
+   },
+   {
+    "Dependents": "3+",
+    "n": 51,
+    "approved": 33,
+    "rate": 0.6471
+   }
+  ],
+  "self_employed": [
+   {
+    "Self_Employed": "No",
+    "n": 500,
+    "approved": 343,
+    "rate": 0.686
+   },
+   {
+    "Self_Employed": "Yes",
+    "n": 82,
+    "approved": 56,
+    "rate": 0.6829
+   }
+  ],
+  "gender": [
+   {
+    "Gender": "Female",
+    "n": 112,
+    "approved": 75,
+    "rate": 0.6696
+   },
+   {
+    "Gender": "Male",
+    "n": 489,
+    "approved": 339,
+    "rate": 0.6933
+   }
+  ]
+ },
+ "v1_normalized_total_income": {
+  "min": 0.97,
+  "median": 0.9977
+ },
+ "v1_split": {
+  "test_rows": 93,
+  "test_rejected": 19,
+  "majority_baseline": 0.7957,
+  "rf_train_accuracy": 1.0,
+  "rf": {
+   "n": 93,
+   "accuracy": 0.8387,
+   "rejected_recall": 0.5263,
+   "rejected_precision": 0.625,
+   "approved_recall": 0.9189,
+   "approved_precision": 0.8831,
+   "tn": 10,
+   "fp": 9,
+   "fn": 6,
+   "tp": 68
+  },
+  "logreg": {
+   "n": 93,
+   "accuracy": 0.8817,
+   "rejected_recall": 0.4737,
+   "rejected_precision": 0.9,
+   "approved_recall": 0.9865,
+   "approved_precision": 0.8795,
+   "tn": 9,
+   "fp": 10,
+   "fn": 1,
+   "tp": 73
+  },
+  "credit_rule": {
+   "n": 93,
+   "accuracy": 0.8817,
+   "rejected_recall": 0.4737,
+   "rejected_precision": 0.9,
+   "approved_recall": 0.9865,
+   "approved_precision": 0.8795,
+   "tn": 9,
+   "fp": 10,
+   "fn": 1,
+   "tp": 73
+  },
+  "logreg_equals_rule_on_every_row": true
+ },
+ "v2_split": {
+  "train_rows": 491,
+  "test_rows": 123,
+  "test_rejected": 38,
+  "test_approved": 85
+ },
+ "cv": [
+  {
+   "model": "Majority class",
+   "accuracy": 0.6864,
+   "accuracy_sd": 0.004,
+   "balanced_accuracy": 0.5,
+   "balanced_accuracy_sd": 0.0,
+   "rejected_recall": 0.0,
+   "rejected_recall_sd": 0.0,
+   "rejected_precision": 0.0,
+   "rejected_precision_sd": 0.0,
+   "f1_macro": 0.407,
+   "f1_macro_sd": 0.0014
+  },
+  {
+   "model": "Credit-history rule",
+   "accuracy": 0.7984,
+   "accuracy_sd": 0.0342,
+   "balanced_accuracy": 0.6891,
+   "balanced_accuracy_sd": 0.052,
+   "rejected_recall": 0.396,
+   "rejected_recall_sd": 0.1018,
+   "rejected_precision": 0.9079,
+   "rejected_precision_sd": 0.0733,
+   "f1_macro": 0.7075,
+   "f1_macro_sd": 0.0631
+  },
+  {
+   "model": "Logistic regression",
+   "accuracy": 0.7947,
+   "accuracy_sd": 0.0361,
+   "balanced_accuracy": 0.6871,
+   "balanced_accuracy_sd": 0.0531,
+   "rejected_recall": 0.3986,
+   "rejected_recall_sd": 0.1026,
+   "rejected_precision": 0.882,
+   "rejected_precision_sd": 0.0905,
+   "f1_macro": 0.7048,
+   "f1_macro_sd": 0.0642
+  },
+  {
+   "model": "Logistic regression (balanced)",
+   "accuracy": 0.7248,
+   "accuracy_sd": 0.042,
+   "balanced_accuracy": 0.6675,
+   "balanced_accuracy_sd": 0.0508,
+   "rejected_recall": 0.5141,
+   "rejected_recall_sd": 0.1074,
+   "rejected_precision": 0.5736,
+   "rejected_precision_sd": 0.0814,
+   "f1_macro": 0.6695,
+   "f1_macro_sd": 0.0509
+  },
+  {
+   "model": "Random forest",
+   "accuracy": 0.7933,
+   "accuracy_sd": 0.0346,
+   "balanced_accuracy": 0.6857,
+   "balanced_accuracy_sd": 0.0522,
+   "rejected_recall": 0.3973,
+   "rejected_recall_sd": 0.1033,
+   "rejected_precision": 0.8774,
+   "rejected_precision_sd": 0.0894,
+   "f1_macro": 0.7029,
+   "f1_macro_sd": 0.0627
+  },
+  {
+   "model": "Gradient boosting",
+   "accuracy": 0.7772,
+   "accuracy_sd": 0.0376,
+   "balanced_accuracy": 0.6837,
+   "balanced_accuracy_sd": 0.0559,
+   "rejected_recall": 0.4329,
+   "rejected_recall_sd": 0.1135,
+   "rejected_precision": 0.7537,
+   "rejected_precision_sd": 0.0979,
+   "f1_macro": 0.6971,
+   "f1_macro_sd": 0.0627
+  }
+ ],
+ "auc": {
+  "Logistic regression": {
+   "auc_all": 0.7246,
+   "auc_all_sd": 0.0083,
+   "auc_within_history_yes_or_unknown": 0.5603
+  },
+  "Random forest": {
+   "auc_all": 0.7339,
+   "auc_all_sd": 0.0078,
+   "auc_within_history_yes_or_unknown": 0.5756
+  },
+  "Gradient boosting": {
+   "auc_all": 0.7122,
+   "auc_all_sd": 0.0089,
+   "auc_within_history_yes_or_unknown": 0.5413
+  },
+  "Credit-history rule": {
+   "auc_all": 0.6891
+  }
+ },
+ "holdout": {
+  "Majority class": {
+   "n": 123,
+   "accuracy": 0.6911,
+   "rejected_recall": 0.0,
+   "rejected_precision": 0.0,
+   "approved_recall": 1.0,
+   "approved_precision": 0.6911,
+   "tn": 0,
+   "fp": 38,
+   "fn": 0,
+   "tp": 85,
+   "brier": 0.3089,
+   "auc": null
+  },
+  "Credit-history rule": {
+   "n": 123,
+   "accuracy": 0.8537,
+   "rejected_recall": 0.5526,
+   "rejected_precision": 0.9545,
+   "approved_recall": 0.9882,
+   "approved_precision": 0.8317,
+   "tn": 21,
+   "fp": 17,
+   "fn": 1,
+   "tp": 84,
+   "brier": 0.1463,
+   "auc": 0.7704
+  },
+  "Logistic regression": {
+   "n": 123,
+   "accuracy": 0.8537,
+   "rejected_recall": 0.5526,
+   "rejected_precision": 0.9545,
+   "approved_recall": 0.9882,
+   "approved_precision": 0.8317,
+   "tn": 21,
+   "fp": 17,
+   "fn": 1,
+   "tp": 84,
+   "brier": 0.1164,
+   "auc": 0.8684
+  },
+  "Logistic regression (balanced)": {
+   "n": 123,
+   "accuracy": 0.8211,
+   "rejected_recall": 0.7368,
+   "rejected_precision": 0.7,
+   "approved_recall": 0.8588,
+   "approved_precision": 0.8795,
+   "tn": 28,
+   "fp": 10,
+   "fn": 12,
+   "tp": 73,
+   "brier": 0.1436,
+   "auc": 0.869
+  },
+  "Random forest": {
+   "n": 123,
+   "accuracy": 0.8699,
+   "rejected_recall": 0.6053,
+   "rejected_precision": 0.9583,
+   "approved_recall": 0.9882,
+   "approved_precision": 0.8485,
+   "tn": 23,
+   "fp": 15,
+   "fn": 1,
+   "tp": 84,
+   "brier": 0.1171,
+   "auc": 0.8724
+  },
+  "Gradient boosting": {
+   "n": 123,
+   "accuracy": 0.8618,
+   "rejected_recall": 0.6842,
+   "rejected_precision": 0.8387,
+   "approved_recall": 0.9412,
+   "approved_precision": 0.8696,
+   "tn": 26,
+   "fp": 12,
+   "fn": 5,
+   "tp": 80,
+   "brier": 0.1147,
+   "auc": 0.8746
+  }
+ },
+ "final_model": {
+  "name": "Logistic regression",
+  "intercept": -0.095,
+  "coefficients": {
+   "Credit_History_cat_no": -2.1079,
+   "Education_Not Graduate": -0.3493,
+   "Dependents_1": -0.3327,
+   "Property_Area_Rural": -0.3304,
+   "Property_Area_Urban": -0.1822,
+   "Log_Total_Income": -0.1232,
+   "Loan_to_Income": -0.095,
+   "Dependents_0": -0.0699,
+   "Loan_Amount_Term": 0.0124,
+   "LoanAmount": 0.0324,
+   "Dependents_3+": 0.0745,
+   "Dependents_2": 0.249,
+   "Property_Area_Semiurban": 0.4335,
+   "Married_Yes": 0.491,
+   "Credit_History_cat_unknown": 0.7842,
+   "Credit_History_cat_yes": 1.2445
+  }
+ },
+ "errors": {
+  "false_approve": 17,
+  "false_reject": 1,
+  "false_approve_with_history_yes": 17,
+  "false_reject_with_history_no": 1
+ },
+ "error_examples": [
+  {
+   "row": 574,
+   "Credit_History_cat": "yes",
+   "Property_Area": "Semiurban",
+   "Married": "Yes",
+   "Education": "Graduate",
+   "Dependents": "3+",
+   "Total_Income": 6406.0,
+   "LoanAmount": 150.0,
+   "Loan_Amount_Term": 360.0,
+   "p_approve": 0.894,
+   "actual": 0
+  },
+  {
+   "row": 479,
+   "Credit_History_cat": "yes",
+   "Property_Area": "Urban",
+   "Married": "Yes",
+   "Education": "Graduate",
+   "Dependents": "2",
+   "Total_Income": 4550.0,
+   "LoanAmount": NaN,
+   "Loan_Amount_Term": 360.0,
+   "p_approve": 0.853,
+   "actual": 0
+  },
+  {
+   "row": 191,
+   "Credit_History_cat": "yes",
+   "Property_Area": "Semiurban",
+   "Married": "No",
+   "Education": "Graduate",
+   "Dependents": "0",
+   "Total_Income": 12000.0,
+   "LoanAmount": 164.0,
+   "Loan_Amount_Term": 360.0,
+   "p_approve": 0.815,
+   "actual": 0
+  },
+  {
+   "row": 328,
+   "Credit_History_cat": "yes",
+   "Property_Area": "Urban",
+   "Married": "Yes",
+   "Education": "Graduate",
+   "Dependents": "0",
+   "Total_Income": 6784.0,
+   "LoanAmount": 110.0,
+   "Loan_Amount_Term": 360.0,
+   "p_approve": 0.808,
+   "actual": 0
+  },
+  {
+   "row": 326,
+   "Credit_History_cat": "no",
+   "Property_Area": "Rural",
+   "Married": "No",
+   "Education": "Graduate",
+   "Dependents": "0",
+   "Total_Income": 4917.0,
+   "LoanAmount": 130.0,
+   "Loan_Amount_Term": 360.0,
+   "p_approve": 0.069,
+   "actual": 1
+  }
+ ],
+ "holdout_segments": [
+  {
+   "segment": "Property_Area",
+   "value": "Rural",
+   "n": 34,
+   "rejected_n": 12,
+   "accuracy": 0.6765,
+   "small_sample": false
+  },
+  {
+   "segment": "Property_Area",
+   "value": "Semiurban",
+   "n": 49,
+   "rejected_n": 13,
+   "accuracy": 0.9592,
+   "small_sample": false
+  },
+  {
+   "segment": "Property_Area",
+   "value": "Urban",
+   "n": 40,
+   "rejected_n": 13,
+   "accuracy": 0.875,
+   "small_sample": false
+  },
+  {
+   "segment": "Gender",
+   "value": "Male",
+   "n": 96,
+   "rejected_n": 26,
+   "accuracy": 0.8646,
+   "small_sample": false
+  },
+  {
+   "segment": "Gender",
+   "value": "Female",
+   "n": 25,
+   "rejected_n": 11,
+   "accuracy": 0.84,
+   "small_sample": true
+  },
+  {
+   "segment": "Gender",
+   "value": "missing",
+   "n": 2,
+   "rejected_n": 1,
+   "accuracy": 0.5,
+   "small_sample": true
+  },
+  {
+   "segment": "Married",
+   "value": "No",
+   "n": 44,
+   "rejected_n": 19,
+   "accuracy": 0.7955,
+   "small_sample": false
+  },
+  {
+   "segment": "Married",
+   "value": "Yes",
+   "n": 79,
+   "rejected_n": 19,
+   "accuracy": 0.8861,
+   "small_sample": false
+  }
+ ]
+}
